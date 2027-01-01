@@ -968,16 +968,16 @@ a:focus-visible {
   }
 
   .shed-headline {
-    font-size: clamp(64px, 18vw, 140px);
-    bottom: 92px;
+    font-size: clamp(76px, 22vw, 148px);
+    bottom: 84px;
   }
 
   .rail-bar {
-    top: 108px;
+    top: 118px;
   }
 
   .shed-meta-left {
-    bottom: 20px;
+    bottom: 24px;
   }
 
   .shed-meta-right {

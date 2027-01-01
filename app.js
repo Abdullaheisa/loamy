@@ -317,8 +317,41 @@
   function layoutShed() {
     const u = getU();
     const pageW = window.innerWidth;
+    const pageH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const isMobile = pageW <= 900;
-    const hookY = isMobile ? 104 : 148 * u; // 4u above bar top edge (152u desktop, 108px mobile)
+
+    if (isMobile) {
+      const hookY = 114; // 4px above mobile rail bar at 118px
+      const mobScale = clamp(Math.min((pageH * 0.48) / 405, pageW / 440), 0.72, 1.05);
+      const gap = 16;
+      let cursor = 20;
+
+      shedSlots.forEach((s) => {
+        const aspect = getAspect(s.g.frontBox);
+        s.h = s.g.railHeight * mobScale;
+        s.w = s.h * aspect;
+        s.x = cursor;
+        s.el.style.left = cursor + 'px';
+        s.el.style.top = hookY + 'px';
+        s.el.style.width = s.w + 'px';
+        s.el.style.height = s.h + 'px';
+        paintShedSlot(s);
+        paintEmptyHangerOnEl(s.hangerEl, s.g, s.w);
+        cursor += s.w + gap;
+      });
+
+      const totalW = cursor - gap + 20;
+      shedRailTrack.style.width = totalW + 'px';
+      railMinX = Math.min(0, pageW - totalW);
+      railX = clamp(railX, railMinX, 0);
+      railTargetX = clamp(railTargetX, railMinX, 0);
+      shedRailTrack.style.transform = `translate3d(${railX}px, 0, 0)`;
+
+      if (focusedId !== null) updateDimming();
+      return;
+    }
+
+    const hookY = 148 * u; // 4u above bar top edge (152u)
 
     // Compute sizes
     const widths = shedSlots.map(s => {
@@ -1394,7 +1427,10 @@
       looksRailTrack.appendChild(slotEl);
 
       const aspect = getAspect(g.frontBox);
-      const gh = Math.min(railH * (g.tall ? 0.98 : 0.78), g.railHeight * getU() * 0.92);
+      const isMob = window.innerWidth <= 900;
+      const gh = isMob
+        ? Math.min(railH * (g.tall ? 0.94 : 0.78), 195)
+        : Math.min(railH * (g.tall ? 0.98 : 0.78), g.railHeight * getU() * 0.92);
       const gw = gh * aspect;
       const cellW = panelW / colCount;
       const left = cellW * (i + 0.5) - gw * 0.5;

@@ -318,8 +318,12 @@ window.LOAMY_LOADER = (() => {
     const u = getU();
     const mobile = isMobile();
 
-    const railTargetH = (g) => Math.max(260, g.railHeight * u * dpr);
-    const fullTargetH = (g) => Math.max(540, (g.tall ? 716 : 610) * u * dpr);
+    const railTargetH = (g) => mobile
+      ? Math.max(420, g.railHeight * 0.95 * dpr)
+      : Math.max(260, g.railHeight * u * dpr);
+    const fullTargetH = (g) => mobile
+      ? Math.max(580, (g.tall ? 600 : 520) * dpr)
+      : Math.max(540, (g.tall ? 716 : 610) * u * dpr);
     const modelTargetH = Math.max(640, 742 * u * dpr);
 
     let frontSignaled = false;
