@@ -575,11 +575,11 @@
     const isMobile = pageW <= 900;
     const aspect = getAspect(g.frontBox);
     if (isMobile) {
-      const targetH = Math.min(window.innerHeight * 0.48, (g.tall ? 520 : 450) * u);
+      const targetH = Math.min(window.innerHeight * 0.44, g.tall ? 360 : 310);
       const targetW = targetH * aspect;
       return {
         left: (pageW - targetW) * 0.5,
-        top: 68,
+        top: 66,
         w: targetW,
         h: targetH
       };
@@ -862,9 +862,8 @@
   });
 
   // ---------- TOTE SYSTEM (BOTH SECTIONS) ----------
-  function createToteRig(layerEl, heightU, centerXPct, bottomPx, isStageRelative) {
-    const u = getU();
-    const h = heightU * u;
+  function createToteRig(layerEl, heightPx, centerXPct, bottomPx, isStageRelative) {
+    const h = heightPx;
     const aspect = getAspect(TOTE_BOX);
     const w = h * aspect;
 
@@ -944,13 +943,18 @@
       busy = true;
       activeSection = section;
       const u = getU();
+      const isMob = window.innerWidth <= 900;
       const isShed = section === 'shed';
       const layerEl = isShed ? shedToteLayer : looksToteLayer;
 
       if (isShed) {
-        activeTote = createToteRig(layerEl, 348, 0.545, 46 * u, false);
+        activeTote = isMob
+          ? createToteRig(layerEl, Math.min(270, window.innerHeight * 0.34), 0.5, 22, false)
+          : createToteRig(layerEl, 348 * u, 0.545, 46 * u, false);
       } else {
-        activeTote = createToteRig(layerEl, 300, 0.775, 54 * u, true);
+        activeTote = isMob
+          ? createToteRig(layerEl, Math.min(230, window.innerHeight * 0.30), 0.5, 20, true)
+          : createToteRig(layerEl, 300 * u, 0.775, 54 * u, true);
       }
 
       const startY = activeTote.h + activeTote.bottomPx + 80;

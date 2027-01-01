@@ -994,6 +994,10 @@ a:focus-visible {
     padding: 16px 0 0;
   }
 
+  .tote-layer {
+    z-index: 70;
+  }
+
   .looks {
     height: auto;
     min-height: 100svh;
