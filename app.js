@@ -575,11 +575,14 @@
     const isMobile = pageW <= 900;
     const aspect = getAspect(g.frontBox);
     if (isMobile) {
-      const targetH = Math.min(window.innerHeight * 0.36, g.tall ? 310 : 265);
+      const top = 92;
+      const detailsTop = detailsCol.getBoundingClientRect().top || (window.innerHeight * 0.56);
+      const maxAvailH = Math.max(180, detailsTop - top - 16);
+      const targetH = Math.min(maxAvailH, g.tall ? 330 : 285);
       const targetW = targetH * aspect;
       return {
         left: (pageW - targetW) * 0.5,
-        top: 94,
+        top,
         w: targetW,
         h: targetH
       };

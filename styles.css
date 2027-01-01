@@ -986,12 +986,52 @@ a:focus-visible {
 
   .details-col {
     top: auto;
-    bottom: 24px;
+    bottom: 14px;
     left: var(--margin);
     right: var(--margin);
     width: auto;
-    background: rgba(236, 232, 230, 0.96);
-    padding: 16px 0 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .detail-name {
+    font-size: clamp(28px, 8vw, 38px);
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+
+  .detail-material {
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+
+  .detail-price {
+    font-size: 17px;
+    margin: 10px 0 8px;
+  }
+
+  .detail-text {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .detail-comp {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .detail-size-row {
+    margin-bottom: 12px;
+  }
+
+  .detail-actions {
+    margin-bottom: 10px;
+  }
+
+  .detail-hint {
+    font-size: 10px;
+    line-height: 1.45;
   }
 
   .tote-layer {
