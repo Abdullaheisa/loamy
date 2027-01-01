@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOAMY | Garden workwear</title>
+  <meta name="description" content="Garden workwear you take down from the rail, turn over and drop into the tote.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3121d'/%3E%3Cpath d='M11 7v18h11' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#the-shed" class="brand" id="brand-link" aria-label="LOAMY home">LOAMY</a>
+    <div class="nav-right">
+      <button type="button" class="tote-trigger" id="tote-trigger" aria-label="Items in tote">
+        <span class="cap">TOTE</span>
+        <span class="tote-badge" id="tote-badge">4</span>
+      </button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu-panel">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+    <nav class="menu-panel" id="menu-panel" aria-label="Site sections" aria-hidden="true">
+      <a href="#the-shed" class="menu-link" data-scroll="#the-shed">The Shed</a>
+      <a href="#the-looks" class="menu-link" data-scroll="#the-looks">The Looks</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: The Shed -->
+    <section class="shed" id="the-shed" aria-label="The Shed clothes rail">
+      <!-- Metal Rail -->
+      <div class="rail-bar" id="shed-rail-bar" aria-hidden="true"></div>
+
+      <!-- Rail Viewport (drags horizontally) -->
+      <div class="rail-viewport" id="shed-rail-viewport" role="region" aria-label="Hanging garments rail">
+        <div class="rail-track" id="shed-rail-track"></div>
+      </div>
+
+      <!-- Focused Piece Stage (lifts out of rail here) -->
+      <div class="focus-stage" id="shed-focus-stage" aria-hidden="true"></div>
+
+      <!-- Hang It Back -->
+      <button type="button" class="hang-back cap" id="hang-back-btn" aria-hidden="true" tabindex="-1">HANG IT BACK</button>
+
+      <!-- Details Column -->
+      <aside class="details-col" id="details-col" aria-hidden="true">
+        <p class="cap detail-cat" id="detail-cat"></p>
+        <h2 class="detail-name" id="detail-name"></h2>
+        <p class="cap detail-material" id="detail-material"></p>
+        <p class="detail-price" id="detail-price"></p>
+        <p class="detail-text" id="detail-text"></p>
+        <p class="cap detail-comp" id="detail-comp"></p>
+        <div class="detail-size-row">
+          <span class="cap detail-size-label">SIZE</span>
+          <div class="size-list" id="detail-sizes" role="radiogroup" aria-label="Select size"></div>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-primary" id="detail-add-btn">ADD TO TOTE</button>
+          <button type="button" class="btn btn-outline" id="detail-flip-btn">SEE THE BACK</button>
+        </div>
+        <p class="cap detail-hint">
+          DRAG SIDEWAYS TO FLIP THE GARMENT.<br>
+          ESC PUTS IT ON RAIL.
+        </p>
+      </aside>
+
+      <!-- Hero Headline & Corner Copy -->
+      <h1 class="shed-headline" id="shed-headline">The Shed</h1>
+      <p class="cap shed-meta-left" id="shed-meta-left">
+        PLANTING OUT, 2027<br>
+        NINE ORCHARD ROW, THORNBY
+      </p>
+      <p class="cap shed-meta-right" id="shed-meta-right">
+        PICK A PIECE TO LIFT IT CLEAR.<br>
+        TURN IT TO SEE THE SEAMS.<br>
+        PULL THE RAIL TO SEE WHAT ELSE.
+      </p>
+
+      <!-- Shed Tote Layer -->
+      <div class="tote-layer" id="shed-tote-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- Section 2: The Looks -->
+    <section class="looks" id="the-looks" aria-label="The Looks">
+      <!-- Model Stage (Left) -->
+      <div class="looks-stage" id="looks-stage">
+        <div class="model-floor-shadows" id="model-shadows" aria-hidden="true"></div>
+        <div class="models-track" id="models-track"></div>
+
+        <!-- Stage Controls (under/flanking) -->
+        <div class="stage-nav" id="stage-nav">
+          <button type="button" class="stage-arrow" id="look-prev-btn" aria-label="Previous look">&larr;</button>
+          <span class="cap stage-counter" id="look-counter">01 / 06</span>
+          <button type="button" class="stage-arrow" id="look-next-btn" aria-label="Next look">&rarr;</button>
+          <button type="button" class="stage-flip cap" id="look-flip-btn">TURN AROUND</button>
+        </div>
+
+        <!-- Tote Layer for Looks -->
+        <div class="tote-layer" id="looks-tote-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Outfit Panel & Second Rail (Right) -->
+      <aside class="looks-panel" id="looks-panel" aria-label="Pieces in this look">
+        <div class="looks-panel-head">
+          <p class="cap looks-kicker">ON THIS PLOT</p>
+          <p class="cap looks-subtitle" id="looks-subtitle">THREE PIECES · SEEN ON HER</p>
+        </div>
+        <div class="looks-hairline"></div>
+        <div class="looks-pieces" id="looks-pieces"></div>
+        <div class="looks-rail-wrap" id="looks-rail-wrap">
+          <div class="rail-bar looks-rail-bar" id="looks-rail-bar" aria-hidden="true"></div>
+          <div class="looks-rail-track" id="looks-rail-track"></div>
+        </div>
+        <div class="looks-panel-foot">
+          <span class="cap looks-hint">CLICK A MODEL OR PIECE TO TURN IT · PULL TO CHANGE LOOK</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Global Flying Garment & Tote Counter Transition Layer -->
+  <div class="fly-layer" id="fly-layer" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Label -->
+  <div class="cursor-label cap" id="cursor-label" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
