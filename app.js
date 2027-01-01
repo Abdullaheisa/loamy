@@ -214,7 +214,7 @@
       item.angle = -MAX_ANGLE_RAD;
       item.vel *= -0.25;
     }
-    const active = Math.abs(item.angle) > 0.0008 || Math.abs(item.vel) > 0.005 || Math.abs(railPushAccel) > 0.1;
+    const active = Math.abs(item.angle) > 0.0008 || Math.abs(item.vel) > 0.005 || Math.abs(railPushAccel) > 0.008;
     if (!active) {
       item.angle = 0;
       item.vel = 0;
@@ -459,8 +459,12 @@
     }
 
     const railSpeedPx = (railX - prevRailX) / dt;
-    const railSpeedU = railSpeedPx / Math.max(0.1, u);
-    const railPushAccel = clamp(railSpeedU * 0.62, -520, 520);
+    const isMob = window.innerWidth <= 900;
+    const speedUnit = isMob ? Math.max(0.75, window.innerWidth / 440) : Math.max(0.1, u);
+    const railSpeedU = railSpeedPx / speedUnit;
+    // Prompt formula is in deg/s² (-520..520); convert to rad/s² to match pendulum angle/velocity in radians
+    const railPushDeg = clamp(railSpeedU * 0.62, -520, 520);
+    const railPushAccel = (railPushDeg * Math.PI) / 180;
 
     shedRailTrack.style.transform = `translate3d(${railX}px, 0, 0)`;
 
@@ -512,6 +516,9 @@
   function endRailDrag() {
     if (!isDraggingRail) return;
     isDraggingRail = false;
+    if (performance.now() - lastDragTime > 80) {
+      railVel = 0;
+    }
     shedRailViewport.classList.remove('is-dragging');
     setTimeout(() => { dragMoved = false; }, 20);
     startShedLoop();
